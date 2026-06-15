@@ -1,7 +1,8 @@
 // Base URL of the backend. When VITE_API_URL is set (e.g. the deployed Render
 // backend) calls go straight there; when empty, paths stay relative and the
-// Vite dev proxy forwards /api to a local server.
-const API_BASE = import.meta.env.VITE_API_URL ?? "";
+// Vite dev proxy forwards /api to a local server. A trailing slash is trimmed
+// so VITE_API_URL with or without one both produce ".../api/...".
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 // Thin REST helper.
 async function request(path, { method = "GET", body, token } = {}) {
