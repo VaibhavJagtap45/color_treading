@@ -1,6 +1,11 @@
-// Thin REST helper. All calls go through the Vite proxy to the server's /api.
+// Base URL of the backend. When VITE_API_URL is set (e.g. the deployed Render
+// backend) calls go straight there; when empty, paths stay relative and the
+// Vite dev proxy forwards /api to a local server.
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
+
+// Thin REST helper.
 async function request(path, { method = "GET", body, token } = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -22,5 +27,6 @@ export const api = {
   login: (username, password) =>
     request("/auth/login", { method: "POST", body: { username, password } }),
   me: (token) => request("/auth/me", { token }),
+  logout: (token) => request("/auth/logout", { method: "POST", token }),
   wallet: (token) => request("/wallet", { token }),
 };
