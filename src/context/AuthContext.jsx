@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
   );
 
   const logout = useCallback(() => {
-    // Best-effort server-side revocation; clear the client either way.
+    // Best-effort server acknowledgement; clear the client either way.
     if (token) api.logout(token).catch(() => {});
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
