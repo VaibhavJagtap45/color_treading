@@ -4,14 +4,11 @@
 // so VITE_API_URL with or without one both produce ".../api/...".
 const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
-// Thin REST helper.
-async function request(path, { method = "GET", body, token } = {}) {
+// Thin REST helper. No auth: the API is open and serves the shared guest wallet.
+async function request(path, { method = "GET", body } = {}) {
   const res = await fetch(`${API_BASE}/api${path}`, {
     method,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers: { "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
   });
 
@@ -23,11 +20,6 @@ async function request(path, { method = "GET", body, token } = {}) {
 }
 
 export const api = {
-  register: (username, password) =>
-    request("/auth/register", { method: "POST", body: { username, password } }),
-  login: (username, password) =>
-    request("/auth/login", { method: "POST", body: { username, password } }),
-  me: (token) => request("/auth/me", { token }),
-  logout: (token) => request("/auth/logout", { method: "POST", token }),
-  wallet: (token) => request("/wallet", { token }),
+  // Auth removed — the wallet endpoint serves the shared guest balance/ledger.
+  wallet: () => request("/wallet"),
 };

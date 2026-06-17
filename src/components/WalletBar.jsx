@@ -1,13 +1,9 @@
-import { useAuth } from "../context/AuthContext";
-
-/** Top bar: signed-in user, wallet balance, connection state, logout. */
+/** Top bar: wallet balance and connection state. */
 export default function WalletBar({ balance, connected }) {
-  const { user, logout } = useAuth();
-
   return (
     <header className="wallet">
       <div className="wallet__brand">
-        🎨 <span className="wallet__user">{user?.username}</span>
+        🎨 <span className="wallet__user">Color Game</span>
       </div>
 
       <div className="wallet__balance" title="Wallet balance">
@@ -21,9 +17,6 @@ export default function WalletBar({ balance, connected }) {
         <span className={`wallet__status ${connected ? "is-on" : "is-off"}`}>
           {connected ? "live" : "offline"}
         </span>
-        <button className="wallet__logout" onClick={logout} title="Log out">
-          Log out
-        </button>
       </div>
     </header>
   );
